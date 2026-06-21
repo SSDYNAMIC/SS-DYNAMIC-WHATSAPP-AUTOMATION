@@ -2,8 +2,8 @@
 SS DYNAMIC WHATSAPP MARKETING
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SS DYNAMIC WhatsApp Marketing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS DYNAMIC Customer Management System</title>
 
 <style>
 
@@ -15,20 +15,24 @@ font-family:Arial,sans-serif;
 }
 
 body{
-background:#000;
-color:#fff;
+background:#050505;
+color:white;
 }
 
 header{
 background:#111;
 padding:20px;
 text-align:center;
-border-bottom:3px solid red;
+border-bottom:4px solid #ff0000;
 }
 
 header h1{
-color:red;
+color:#ff0000;
 font-size:40px;
+}
+
+header p{
+color:#ccc;
 }
 
 .container{
@@ -38,62 +42,68 @@ margin:auto;
 padding:20px;
 }
 
-.card{
-background:#111;
-padding:20px;
-border-radius:10px;
-margin-bottom:20px;
-border:1px solid red;
-}
-
-.card h2{
-color:red;
-margin-bottom:15px;
-}
-
-input,textarea{
-width:100%;
-padding:12px;
-margin-top:10px;
-border:none;
-border-radius:6px;
-background:#222;
-color:#fff;
-}
-
-button{
-background:red;
-color:white;
-border:none;
-padding:12px 20px;
-margin-top:10px;
-cursor:pointer;
-border-radius:5px;
-font-weight:bold;
-}
-
-button:hover{
-background:#cc0000;
-}
-
-.stats{
+.dashboard{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
 gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+background:#111;
+padding:20px;
+border:1px solid #ff0000;
+border-radius:10px;
+text-align:center;
+}
+
+.card h2{
+color:#ff0000;
+font-size:35px;
+}
+
+.section{
+background:#111;
+padding:20px;
+border-radius:10px;
 margin-bottom:20px;
 }
 
-.stat{
-background:#111;
-padding:20px;
-text-align:center;
-border:1px solid red;
-border-radius:10px;
+.section h2{
+color:#ff0000;
+margin-bottom:15px;
 }
 
-.stat h3{
-font-size:35px;
-color:red;
+input,select,textarea{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:5px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+cursor:pointer;
+font-weight:bold;
+border-radius:5px;
+margin:5px;
+}
+
+.btn-red{
+background:#ff0000;
+color:white;
+}
+
+.btn-green{
+background:#25D366;
+color:white;
+}
+
+.btn-blue{
+background:#0099ff;
+color:white;
 }
 
 table{
@@ -103,25 +113,62 @@ margin-top:20px;
 }
 
 table th{
-background:red;
+background:#ff0000;
 padding:10px;
 }
 
 table td{
-border:1px solid #333;
 padding:10px;
+border-bottom:1px solid #333;
 }
 
-.search{
+table tr:hover{
+background:#222;
+}
+
+.search-box{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:10px;
 margin-bottom:15px;
 }
 
-.footer{
+footer{
 text-align:center;
 padding:20px;
-background:#111;
 margin-top:30px;
-border-top:3px solid red;
+background:#111;
+border-top:4px solid #ff0000;
+}
+
+.hero{
+height:250px;
+background:
+linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+url('https://images.unsplash.com/photo-1518770660439-4636190af475');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:50px;
+color:#ff0000;
+}
+
+@media(max-width:768px){
+
+.search-box{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:30px;
+}
+
 }
 
 </style>
@@ -131,26 +178,43 @@ border-top:3px solid red;
 
 <header>
 <h1>SS DYNAMIC</h1>
-<p>WhatsApp Marketing</p>
+<p>Customer Management System</p>
 </header>
+
+<section class="hero">
+<div>
+<h1>SS DYNAMIC CUSTOMER DATABASE</h1>
+<p>Manage Customers Professionally</p>
+</div>
+</section>
 
 <div class="container">
 
-<div class="stats">
+<div class="dashboard">
 
-<div class="stat">
-<h3 id="totalCustomer">0</h3>
-<p>Total Customer</p>
-</div>
-
-<div class="stat">
-<h3 id="selectedCustomer">0</h3>
-<p>Selected Customer</p>
-</div>
-
+<div class="card">
+<h3>Total Customers</h3>
+<h2 id="totalCustomer">0</h2>
 </div>
 
 <div class="card">
+<h3>SS DYNAMIC FIX</h3>
+<h2 id="fixCount">0</h2>
+</div>
+
+<div class="card">
+<h3>SS DYNAMIC TOOLS</h3>
+<h2 id="toolsCount">0</h2>
+</div>
+
+<div class="card">
+<h3>SS DYNAMIC CARGO</h3>
+<h2 id="cargoCount">0</h2>
+</div>
+
+</div>
+
+<div class="section">
 
 <h2>Add Customer</h2>
 
@@ -158,67 +222,77 @@ border-top:3px solid red;
 
 <input type="text" id="phone" placeholder="WhatsApp Number">
 
-<button onclick="addCustomer()">Add Customer</button>
+<input type="email" id="email" placeholder="Email">
+
+<select id="category">
+<option>SS DYNAMIC FIX</option>
+<option>SS DYNAMIC TOOLS</option>
+<option>SS DYNAMIC CARGO</option>
+<option>SENSEI BORONG CHINA</option>
+</select>
+
+<textarea id="notes" placeholder="Notes"></textarea>
+
+<button class="btn-red" onclick="addCustomer()">
+Add Customer
+</button>
+
+<button class="btn-blue" onclick="exportCSV()">
+Export CSV
+</button>
 
 </div>
 
-<div class="card">
-
-<h2>Marketing Message</h2>
-
-<textarea id="message" rows="6">
-*BRAND:* **
-*MODEL:* **
-*CODE MODEL:* **
-*DAMAGE:* **
-📲 WhatsApp:
-01151453147</textarea>
-
-</div>
-
-<div class="card">
+<div class="section">
 
 <h2>Customer List</h2>
 
-<input
-class="search"
-type="text"
-id="search"
+<div class="search-box">
+
+<input type="text" id="searchInput"
 placeholder="Search Customer..."
-onkeyup="searchCustomer()">
+onkeyup="renderTable()">
+
+<select id="filterCategory" onchange="renderTable()">
+
+<option value="">All Categories</option>
+<option>SS DYNAMIC FIX</option>
+<option>SS DYNAMIC TOOLS</option>
+<option>SS DYNAMIC CARGO</option>
+<option>SENSEI BORONG CHINA</option>
+
+</select>
+
+</div>
 
 <table>
 
 <thead>
+
 <tr>
-<th>Select</th>
 <th>Name</th>
-<th>WhatsApp</th>
+<th>Phone</th>
+<th>Category</th>
 <th>Action</th>
 </tr>
+
 </thead>
 
-<tbody id="customerTable">
-</tbody>
+<tbody id="customerTable"></tbody>
 
 </table>
 
 </div>
 
-<div class="card">
-
-<h2>Open WhatsApp</h2>
-
-<button onclick="sendSelected()">
-Open WhatsApp For Selected Customer
-</button>
-
 </div>
 
-</div>
+<footer>
 
-<div class="footer">
-SS DYNAMIC WhatsApp</div>
+<h3>SS DYNAMIC CUSTOMER MANAGEMENT SYSTEM</h3>
+
+<p>Professional Dashboard</p>
+
+</footer>
 
 <script>
 
@@ -240,14 +314,26 @@ document.getElementById("name").value;
 let phone =
 document.getElementById("phone").value;
 
+let email =
+document.getElementById("email").value;
+
+let category =
+document.getElementById("category").value;
+
+let notes =
+document.getElementById("notes").value;
+
 if(name=="" || phone==""){
-alert("Fill all fields");
+alert("Please fill required fields");
 return;
 }
 
 customers.push({
-name:name,
-phone:phone
+name,
+phone,
+email,
+category,
+notes
 });
 
 saveData();
@@ -255,107 +341,145 @@ renderTable();
 
 document.getElementById("name").value="";
 document.getElementById("phone").value="";
+document.getElementById("email").value="";
+document.getElementById("notes").value="";
+
+}
+
+function deleteCustomer(index){
+
+if(confirm("Delete customer?")){
+
+customers.splice(index,1);
+
+saveData();
+
+renderTable();
+
+}
+
+}
+
+function openWhatsApp(phone){
+
+let message =
+"Hello from SS DYNAMIC";
+
+window.open(
+"https://wa.me/"+phone+
+"?text="+encodeURIComponent(message)
+);
 
 }
 
 function renderTable(){
+
+let search =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let filter =
+document.getElementById("filterCategory")
+.value;
 
 let table =
 document.getElementById("customerTable");
 
 table.innerHTML="";
 
-customers.forEach((c,index)=>{
+let fix=0;
+let tools=0;
+let cargo=0;
+
+customers.forEach((customer,index)=>{
+
+if(
+customer.name.toLowerCase().includes(search)
+||
+customer.phone.includes(search)
+){
+
+if(filter=="" ||
+customer.category==filter){
 
 table.innerHTML += `
 <tr>
+<td>${customer.name}</td>
+<td>${customer.phone}</td>
+<td>${customer.category}</td>
 <td>
-<input
-type="checkbox"
-class="selectCustomer"
-value="${index}">
-</td>
 
-<td>${c.name}</td>
-
-<td>${c.phone}</td>
-
-<td>
-<button onclick="openSingle('${c.phone}')">
+<button
+class="btn-green"
+onclick="openWhatsApp('${customer.phone}')">
 WhatsApp
 </button>
+
+<button
+class="btn-red"
+onclick="deleteCustomer(${index})">
+Delete
+</button>
+
 </td>
 </tr>
 `;
 
+}
+
+}
+
+if(customer.category=="SS DYNAMIC FIX")
+fix++;
+
+if(customer.category=="SS DYNAMIC TOOLS")
+tools++;
+
+if(customer.category=="SS DYNAMIC CARGO")
+cargo++;
+
 });
 
 document.getElementById("totalCustomer")
-.innerText = customers.length;
+.innerHTML = customers.length;
+
+document.getElementById("fixCount")
+.innerHTML = fix;
+
+document.getElementById("toolsCount")
+.innerHTML = tools;
+
+document.getElementById("cargoCount")
+.innerHTML = cargo;
 
 }
 
-function openSingle(phone){
+function exportCSV(){
 
-let msg =
-encodeURIComponent(
-document.getElementById("message").value
-);
+let csv =
+"Name,Phone,Email,Category,Notes\n";
 
-window.open(
-`https://wa.me/${phone}?text=${msg}`
-);
+customers.forEach(c=>{
 
-}
-
-function sendSelected(){
-
-let checks =
-document.querySelectorAll(
-".selectCustomer:checked"
-);
-
-document.getElementById("selectedCustomer")
-.innerText = checks.length;
-
-let msg =
-encodeURIComponent(
-document.getElementById("message").value
-);
-
-checks.forEach(c=>{
-
-let customer =
-customers[c.value];
-
-window.open(
-`https://wa.me/${customer.phone}?text=${msg}`
-);
+csv +=
+`${c.name},${c.phone},${c.email},${c.category},${c.notes}\n`;
 
 });
 
-}
+let blob =
+new Blob([csv],
+{type:'text/csv'});
 
-function searchCustomer(){
+let a =
+document.createElement('a');
 
-let keyword =
-document.getElementById("search")
-.value.toLowerCase();
+a.href =
+URL.createObjectURL(blob);
 
-let rows =
-document.querySelectorAll("#customerTable tr");
+a.download =
+"SS_DYNAMIC_CUSTOMERS.csv";
 
-rows.forEach(row=>{
-
-let text =
-row.innerText.toLowerCase();
-
-row.style.display =
-text.includes(keyword)
-? ""
-: "none";
-
-});
+a.click();
 
 }
 
